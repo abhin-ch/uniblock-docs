@@ -1,0 +1,52 @@
+---
+title: 'Chains Overview'
+description: 'Uniblock supports 300+ blockchains across JSON-RPC, Unified APIs, and market data.'
+---
+
+import { BrandCard, BrandCardGrid } from "/snippets/BrandCard.jsx"
+
+Uniblock provides access to 300+ blockchains through a single API key. Coverage varies by API type:
+
+- **JSON-RPC** — 300+ chains across 16+ providers
+- **Unified API** — Major EVM chains + Solana for structured data
+- **Market Data** — 400+ chains via CoinGecko, CoinMarketCap, and Defined
+
+## Popular chains
+
+| Chain | Chain ID | EVM | JSON-RPC | Unified API | Market Data |
+|-------|----------|-----|----------|-------------|-------------|
+| Ethereum | `1` | Yes | Yes | Yes | Yes |
+| Polygon | `137` | Yes | Yes | Yes | Yes |
+| Arbitrum | `42161` | Yes | Yes | Yes | Yes |
+| Base | `8453` | Yes | Yes | Yes | Yes |
+| Optimism | `10` | Yes | Yes | Yes | Yes |
+| BNB Chain | `56` | Yes | Yes | Yes | Yes |
+| Avalanche | `43114` | Yes | Yes | Yes | Yes |
+| Solana | `solana` | No | Yes | Yes | Yes |
+| Bitcoin | `bitcoin` | No | Yes | No | Yes |
+
+## Full chain lists
+
+<BrandCardGrid cols={3}>
+  <BrandCard
+    href="/chains/supported-chains"
+    icon="◆"
+    title="All chains"
+    description="Complete list of 300+ supported blockchains with chain IDs and network types."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #E8F6FF 0%, #F0E8FF 100%)"
+  />
+  <BrandCard
+    href="/chains/json-rpc-chains"
+    icon="▲"
+    title="JSON-RPC chains"
+    description="Which providers support which chains for JSON-RPC access."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #F0E8FF 0%, #FFE8F6 100%)"
+  />
+  <BrandCard
+    href="/chains/market-data-chains"
+    icon="★"
+    title="Market data chains"
+    description="400+ chain identifiers supported for market data endpoints."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #FFF5E8 0%, #FFE8E8 100%)"
+  />
+</BrandCardGrid>

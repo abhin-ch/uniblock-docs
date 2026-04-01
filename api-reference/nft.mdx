@@ -1,0 +1,56 @@
+---
+title: 'NFT API'
+description: 'Query NFT balances, collections, metadata, floor prices, transfers, and ownership.'
+---
+
+The NFT API provides structured endpoints for ERC-721 and ERC-1155 NFT data across EVM chains.
+
+**Base path:** `/uni/v1/nft/`
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/nft/balance` | GET | NFTs owned by an address |
+| `/nft/metadata` | GET | NFT name, image, attributes for a specific token |
+| `/nft/collection` | GET | NFTs in a collection |
+| `/nft/collection/floor-price` | GET | Current floor price for a collection |
+| `/nft/transfers` | GET | NFT transfer history |
+| `/nft/owners` | GET | Current owners of a collection |
+| `/nft/sales` | GET | Recent sales for a collection |
+
+## Example: Get NFTs owned by an address
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/nft/balance?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+## Example: Get NFT metadata
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/nft/metadata?chainId=1&contractAddress=0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D&tokenId=1" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "contractAddress": "0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+  "tokenId": "1",
+  "name": "Bored Ape #1",
+  "image": "ipfs://QmRRPWG96cmgTn2qSzjwr2qvfNEuhunv6FNeMFGa9bx6mQ",
+  "imageUrl": "https://ipfs.io/ipfs/QmRRPWG96cmgTn2qSzjwr2qvfNEuhunv6FNeMFGa9bx6mQ",
+  "attributes": [
+    { "traitType": "Background", "value": "Orange" },
+    { "traitType": "Eyes", "value": "Bored" }
+  ]
+}
+```
+
+Metadata is normalized across providers — IPFS URLs are resolved to HTTP gateway URLs, attributes are parsed from stringified JSON, and field names are consistent camelCase.
+
+## Supported chains
+
+NFT endpoints support Ethereum, Polygon, Arbitrum, Base, Optimism, BNB Chain, and other major EVM chains. See [Supported Chains](/chains/supported-chains) for details.

@@ -1,0 +1,106 @@
+---
+title: 'Auto-Routing'
+description: 'How Uniblock routes requests to the best provider, retries failures, and fails over automatically.'
+---
+
+Auto-routing is the core of Uniblock. Every API call you make is automatically routed to the optimal blockchain data provider based on reliability, cost, and latency. If that provider fails, Uniblock retries and fails over to backups — all invisible to your code.
+
+Auto-routing is **on by default** for every API key. No configuration needed.
+
+## How it works
+
+```
+Your request
+  → Uniblock selects best provider (e.g., Alchemy)
+  → If it fails, retry same provider (up to 3 times)
+  → If retries exhausted, failover to backup (e.g., Infura)
+  → If that fails too, try next backup (e.g., QuickNode)
+  → Return normalized response
+```
+
+Your code makes one request. Uniblock handles everything behind it.
+
+```bash Same request, no matter what happens upstream
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+## Failover
+
+Uniblock maintains a priority-ordered fallback list of providers for every endpoint category. When a request fails — timeout, 5xx error, provider rate limit — the next provider in the list takes over.
+
+**What triggers failover:**
+- Provider timeout (5s default)
+- HTTP 500-599 server errors
+- Provider-specific rate limits (their limit, not yours)
+- Invalid or expired provider keys
+
+**What does NOT trigger failover:**
+- Uniblock `429` — this means your plan's rate limit is exceeded. Backup providers don't help here.
+- HTTP 400/401/403/404 — these are request errors, not provider errors.
+
+**Typical failover time:** under 500ms.
+
+### Internal fallback (default)
+
+Uniblock manages the provider list automatically. Providers are ranked by real-time performance and cost. No setup required.
+
+Example internal fallback for token endpoints:
+1. Covalent (low cost, high reliability)
+2. Moralis (medium cost, high reliability)
+3. Alchemy (higher cost, highest reliability)
+4. QuickNode (backup)
+
+### Custom fallback (bring your own keys)
+
+You can add your own provider API keys in the [dashboard](https://dashboard.uniblock.dev) and set a custom priority order. Uniblock's internal pool becomes your final fallback.
+
+Example with your keys:
+1. Your Alchemy key (primary)
+2. Your Infura key (backup)
+3. Uniblock auto-routing (final fallback)
+
+See [Providers](/concepts/providers) for setup details.
+
+## Auto-retry
+
+Before failing over to a different provider, Uniblock retries the same provider to handle transient errors — brief network hiccups, momentary load spikes, etc.
+
+**Default behavior:**
+- **Max retries:** 3
+- **Strategy:** Exponential backoff (1s → 2s → 4s)
+- **Total added latency for failed requests:** up to 7 seconds
+
+### What gets retried
+
+| Error | Retried? | Why |
+|-------|----------|-----|
+| Timeout | Yes | Temporary network issue |
+| 500-599 | Yes | Provider internal error |
+| 429 (provider) | Yes | May succeed after delay |
+| 503 Service Unavailable | Yes | Temporary outage |
+| 400 Bad Request | No | Your request is wrong — fix it |
+| 401 Unauthorized | No | Invalid key — failover immediately |
+| 404 Not Found | No | Resource doesn't exist |
+
+### Why retry matters
+
+Without retry: a single provider hiccup triggers failover to a more expensive backup.
+With retry: the primary provider succeeds on attempt #2, saving cost and quota.
+
+```
+Without retry:  Alchemy (timeout) → Infura (success) — used backup quota
+With retry:     Alchemy (timeout) → Alchemy retry (success) — no backup needed
+```
+
+## Routing optimization
+
+On Growth plans and above, Uniblock dynamically optimizes provider selection based on:
+
+- **Real-time latency** — routes to the fastest provider for your region
+- **Error rates** — deprioritizes providers with elevated failure rates
+- **Cost** — balances performance against compute unit costs
+- **Chain coverage** — some providers have better support for specific chains
+
+This happens automatically. You don't configure it — Uniblock learns and adapts.

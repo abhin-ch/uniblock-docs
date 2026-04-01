@@ -1,0 +1,48 @@
+---
+title: 'Dashboard'
+description: 'Monitor API usage, view logs, and manage provider integrations.'
+---
+
+The [Uniblock dashboard](https://dashboard.uniblock.dev) is where you manage projects, monitor usage, and configure provider integrations.
+
+## Projects
+
+Each project has its own API key, usage metrics, and configuration. Create separate projects for different environments (development, staging, production) or different applications.
+
+## Analytics
+
+The Analytics section shows:
+
+- **Request volume** — total API calls over time
+- **Endpoint breakdown** — which endpoints are called most
+- **Response times** — average latency across providers
+- **Error rates** — failed requests by error type
+- **Provider distribution** — which providers are serving your requests
+
+Use these metrics to understand your usage patterns and identify optimization opportunities.
+
+## API logs
+
+The Logs section provides detailed information for every API call:
+
+| Field | Description |
+|-------|-------------|
+| Method | HTTP method and endpoint path |
+| Timestamp | When the request was made |
+| Status | HTTP response code |
+| Provider | Which upstream provider served the request |
+| Response time | End-to-end latency |
+| Chain | Which blockchain was queried |
+
+Use logs to debug failed requests, identify slow endpoints, and verify that failover is working correctly.
+
+## Integrations
+
+The Integrations section is where you manage your own provider API keys (BYOK):
+
+- **Add keys** — enter API keys for Alchemy, Infura, QuickNode, or other providers
+- **Set priority** — drag to reorder your fallback list
+- **Remove keys** — Uniblock's internal routing takes over immediately
+- **Monitor health** — see which of your keys are active vs. expired
+
+See [Providers](/concepts/providers) for details on configuring custom fallback lists.

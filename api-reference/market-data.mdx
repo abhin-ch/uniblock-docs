@@ -1,0 +1,39 @@
+---
+title: 'Market Data API'
+description: 'Token prices, historical charts, volume, market cap, and trending tokens.'
+---
+
+The Market Data API aggregates pricing and market information from CoinGecko, CoinMarketCap, and Defined Finance. Coverage spans 400+ chains.
+
+**Base path:** `/uni/v1/market-data/`
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/market-data/token/price` | GET | Current price of a token in USD |
+| `/market-data/token/market-cap` | GET | Market capitalization data |
+| `/market-data/token/volume` | GET | 24h trading volume |
+| `/market-data/token/history` | GET | Historical price data |
+| `/market-data/token/chart-range` | GET | Price chart for a date range |
+| `/market-data/trending` | GET | Currently trending tokens |
+
+## Example: Get token price
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/market-data/token/price?chainId=1&contractAddress=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "contractAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  "priceUSD": "0.9998",
+  "change24h": "-0.02%"
+}
+```
+
+## Supported chains
+
+Market Data endpoints support 400+ chains via aggregator providers. See [Market Data Chains](/chains/market-data-chains) for the full list of supported chain identifiers.

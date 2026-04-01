@@ -1,0 +1,86 @@
+---
+title: 'Error Codes'
+description: 'Reference for Uniblock error codes — request validation, JSON-RPC errors, and response processing failures.'
+---
+
+Uniblock error codes follow the format `UR-<http-status>-<code>` (e.g., `UR-400-02` for invalid parameter).
+
+## Success codes
+
+| Code | HTTP | Meaning |
+|------|------|---------|
+| `UR-200-00` | 200 | Request completed successfully |
+| `UR-000-00` | 500 | Unclassified error — indicates a classification gap, not a user issue. Retryable. |
+
+## Request validation errors
+
+| Code | HTTP | Error | Fix |
+|------|------|-------|-----|
+| `UR-400-02` | 400 | Invalid parameter | Check your query/body parameters against the endpoint spec |
+| `UR-400-03` | 200* | JSON-RPC parse error | Fix JSON syntax — malformed objects, trailing commas, bad escaping |
+| `UR-400-04` | 200* | Invalid JSON-RPC request | Ensure request follows JSON-RPC 2.0 format with valid params |
+| `UR-400-05` | 400 | Invalid pagination | Keep page size at 1,000 or below, verify cursor is valid |
+| `UR-400-06` | 400 | Invalid address format | Validate address format for the target chain before sending |
+| `UR-400-07` | 400 | Invalid transaction hash | Send a valid transaction hash for the target chain |
+| `UR-400-08` | 400 | Unsupported method | Use a supported JSON-RPC method for the selected network |
+| `UR-400-09` | 400 | Constraint failure | Check error details for which request constraint failed |
+| `UR-400-10` | 200* | Batch size exceeded | Split batches to 1,000 or fewer JSON-RPC calls |
+| `UR-400-11` | 400 | Forced test failure | Remove the `x-force-provider-fail` test header |
+
+*JSON-RPC validation errors return HTTP 200 with a JSON-RPC error payload (per spec), but the Uniblock code tells you what went wrong.
+
+## Response processing errors
+
+These mean the provider responded successfully at the HTTP layer, but Uniblock couldn't safely process the response.
+
+| Code | HTTP | Error | Fix |
+|------|------|-------|-----|
+| `UR-422-01` | 422 | Unprocessable response | Retry later or switch providers |
+| `UR-422-02` | 422 | Response parsing failed | Retry after a short delay |
+| `UR-422-03` | 422 | Response transformation failed | Retry or contact support |
+| `UR-422-04` | 422 | Response validation failed | Retry or use another provider |
+
+## Examples
+
+### Invalid REST parameter
+
+```json
+{
+  "error": {
+    "code": "UR-400-02",
+    "title": "Invalid Parameter"
+  }
+}
+```
+
+### Malformed JSON-RPC body
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32700,
+    "message": "Parse error",
+    "uniblockCode": "UR-400-03"
+  }
+}
+```
+
+### Provider response normalization failure
+
+```json
+{
+  "error": {
+    "code": "UR-422-03",
+    "title": "Response Transformation Failed"
+  }
+}
+```
+
+## Troubleshooting
+
+1. Check the `UR-` code in the response
+2. `UR-400-*` — fix your request locally before retrying
+3. `UR-422-*` — retry after a delay. If it persists, contact support with the request ID
+4. `429` — you've hit your plan's rate limit. See [Rate Limits](/platform/rate-limits)

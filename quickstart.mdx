@@ -1,0 +1,99 @@
+---
+title: 'Quickstart'
+description: 'Get your API key and make your first blockchain request in under 2 minutes.'
+---
+
+## 1. Get your API key
+
+Sign up at [dashboard.uniblock.dev](https://dashboard.uniblock.dev), create a project, and copy your API key from the project overview page.
+
+## 2. Make your first request
+
+Query Vitalik's token balances on Ethereum:
+
+```bash curl
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```javascript Node.js
+const res = await fetch(
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+  { headers: { "X-API-KEY": "YOUR_API_KEY" } }
+);
+const data = await res.json();
+console.log(data);
+```
+
+```python Python
+import requests
+
+res = requests.get(
+    "https://api.uniblock.dev/uni/v1/token/balances",
+    params={"chainId": "1", "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045"},
+    headers={"X-API-KEY": "YOUR_API_KEY"},
+)
+print(res.json())
+```
+
+## 3. Read the response
+
+```json
+{
+  "data": [
+    {
+      "tokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "symbol": "USDC",
+      "balance": "1000000000",
+      "decimals": 6,
+      "balanceFormatted": "1000.00"
+    }
+  ]
+}
+```
+
+Every response follows the same normalized format — regardless of which upstream provider served the data.
+
+## 4. Try another chain
+
+Change `chainId` to query a different network. Same endpoint, same format:
+
+| Chain | chainId |
+|-------|---------|
+| Ethereum | `1` |
+| Polygon | `137` |
+| Arbitrum | `42161` |
+| Base | `8453` |
+| Optimism | `10` |
+| BNB Chain | `56` |
+| Avalanche | `43114` |
+
+```bash Token balances on Polygon
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=137&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+See the full list of 300+ supported chains in the [chains overview](/chains/overview).
+
+## 5. Explore more endpoints
+
+| Endpoint | What it does |
+|----------|-------------|
+| `/token/balances` | Token balances for a wallet |
+| `/token/metadata` | Token name, symbol, decimals |
+| `/token/price` | Current token price in USD |
+| `/nft/balance` | NFTs owned by an address |
+| `/nft/metadata` | NFT name, image, attributes |
+| `/transactions` | Transaction history for a wallet |
+| `/market-data/token/price` | Market price with 24h change |
+
+All endpoints use the same base URL (`https://api.uniblock.dev/uni/v1/`) and authenticate with `X-API-KEY`.
+
+## What's next?
+
+- [Authentication](/authentication) — API key details, headers, and best practices
+- [Auto-routing](/concepts/auto-routing) — how Uniblock picks the best provider for each request
+- [API Reference](/api-reference/overview) — full endpoint documentation
+- [Pricing](/resources/pricing-plans) — compute unit allocations per plan

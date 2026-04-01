@@ -1,0 +1,94 @@
+---
+title: 'Unified API'
+description: 'High-level endpoints for tokens, NFTs, transactions, market data, and blockchain scans.'
+---
+
+import { BrandCard, BrandCardGrid } from "/snippets/BrandCard.jsx"
+
+The Unified API gives you structured, indexed blockchain data through consistent endpoints. Instead of parsing raw JSON-RPC responses or learning provider-specific schemas, you get clean data with one request.
+
+**Base URL:** `https://api.uniblock.dev/uni/v1/`
+
+All endpoints authenticate with `X-API-KEY` in the header. Responses are normalized across providers — same format regardless of which provider serves the data.
+
+## API categories
+
+<BrandCardGrid cols={3}>
+  <BrandCard
+    href="/api-reference/token"
+    icon="◆"
+    title="Token API"
+    description="Balances, metadata, prices, transfers, and allowances across all EVM chains."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #E8F6FF 0%, #F0E8FF 100%)"
+  />
+  <BrandCard
+    href="/api-reference/nft"
+    icon="▲"
+    title="NFT API"
+    description="Collections, metadata, floor prices, ownership, transfers, and sales."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #F0E8FF 0%, #FFE8F6 100%)"
+  />
+  <BrandCard
+    href="/api-reference/transactions"
+    icon="★"
+    title="Transaction API"
+    description="Wallet history, single transaction lookup, and block transactions."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #FFF5E8 0%, #FFE8E8 100%)"
+  />
+</BrandCardGrid>
+
+<BrandCardGrid cols={3}>
+  <BrandCard
+    href="/api-reference/market-data"
+    icon="●"
+    title="Market Data API"
+    description="Token prices, historical charts, volume, market cap, and trending tokens."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #E8FFF5 0%, #E8F6FF 100%)"
+  />
+  <BrandCard
+    href="/api-reference/scan"
+    icon="■"
+    title="Scan API"
+    description="Block explorer data — gas estimation, contract verification, native supply."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #E8F6FF 0%, #F0E8FF 100%)"
+  />
+  <BrandCard
+    href="/api-reference/json-rpc"
+    icon="◆"
+    title="JSON-RPC"
+    description="Standard JSON-RPC methods across 300+ chains with auto-routing."
+    gradient="linear-gradient(to bottom, transparent 60%, white), linear-gradient(135deg, #F0E8FF 0%, #FFE8F6 100%)"
+  />
+</BrandCardGrid>
+
+## Quick example
+
+```bash Get USDC metadata on Ethereum
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/metadata?chainId=1&contractAddress=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "decimals": 6,
+  "totalSupply": "43182937462194521"
+}
+```
+
+## Endpoint patterns
+
+All Unified API endpoints follow the same conventions:
+
+- **Chain selection:** `?chainId=1` (numeric chain ID) or `?chainId=solana`
+- **Address parameters:** `?address=0x...` for wallet queries, `?contractAddress=0x...` for token/contract queries
+- **Pagination:** `?limit=100&cursor=...` where supported
+- **Authentication:** `X-API-KEY` header on every request
+
+## Supported chains per category
+
+Not every category supports every chain. Token and Transaction APIs have the broadest coverage. Market Data pulls from aggregators (CoinGecko, CoinMarketCap) and covers 400+ chains.
+
+See [Supported Chains](/chains/supported-chains) for the full matrix.

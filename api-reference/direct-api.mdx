@@ -1,0 +1,61 @@
+---
+title: 'Direct API'
+description: 'Access provider-specific endpoints through Uniblock with unified auth and automatic failover.'
+---
+
+The Direct API lets you call provider-specific endpoints through Uniblock's routing layer. Use it when you need a provider feature that isn't available in the Unified API.
+
+**Base URL:** `https://api.uniblock.dev/`
+
+Same auth (`X-API-KEY`), same failover, same billing — but accessing the provider's own API surface.
+
+## How it works
+
+Prefix the provider's endpoint path with the provider name:
+
+```bash Alchemy — Get NFTs for an owner
+curl -X GET \
+  "https://api.uniblock.dev/alchemy/nft/v3/getNFTsForOwner?owner=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```bash Moralis — Get token price
+curl -X GET \
+  "https://api.uniblock.dev/moralis/erc20/price?chain=eth&address=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```bash CoinGecko — Trending tokens
+curl -X GET \
+  "https://api.uniblock.dev/coingecko/search/trending" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+## Available providers
+
+| Provider | Path prefix | Categories |
+|----------|-------------|------------|
+| Alchemy | `/alchemy/` | Token, NFT, Transaction, DeFi |
+| Moralis | `/moralis/` | Token, NFT, Transaction, DeFi |
+| CoinGecko | `/coingecko/` | Market Data |
+| CoinMarketCap | `/coinmarketcap/` | Market Data |
+| Helius | `/helius/` | Solana (Token, NFT, Transaction) |
+| Tatum | `/tatum/` | Token, NFT, Transaction |
+| Covalent | `/covalent/` | Token, NFT, Transaction |
+| Defined | `/defined/` | DeFi Analytics |
+| Etherscan | `/etherscan/` | Scan, Contract |
+
+For the full provider list with supported endpoints, see [Providers](/concepts/providers).
+
+## When to use Direct API vs. Unified API
+
+| Use case | Recommendation |
+|----------|---------------|
+| Standard data (balances, transfers, metadata) | **Unified API** — normalized, provider-agnostic |
+| Provider-specific features (Alchemy webhooks, Helius DAS) | **Direct API** — full provider surface |
+| You need data from a specific provider | **Direct API** — route to that provider |
+| You want automatic provider switching | **Unified API** — built-in failover |
+
+## Response format
+
+Direct API responses are **not normalized** — they return the provider's native format. If you need consistent data shapes across providers, use the [Unified API](/api-reference/overview) instead.

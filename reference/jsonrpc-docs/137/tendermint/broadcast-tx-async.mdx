@@ -1,0 +1,75 @@
+---
+title: 'broadcast_tx_async'
+description: 'Broadcast transaction asynchronously and return with the response from checkTx.'
+api: 'POST https://api.uniblock.dev/uni/v1/json-rpc'
+playground: 'interactive' 
+---
+
+import { MethodSidebar } from "/snippets/MethodSidebar.jsx"
+
+<MethodSidebar />
+
+### Parameters
+
+  <ParamField query='chainId' type='string' default='137' required>
+    Unique identifier for a blockchain network.
+  </ParamField>
+  <ParamField body='id' type='number' default={1} required>
+    Request identifier used to match responses.
+  </ParamField>
+  <ParamField body='jsonrpc' type='string' default='2.0' required>
+    JSON-RPC version.
+  </ParamField>
+  <ParamField body='method' type='string' default='broadcast_tx_async' required>
+    JSON-RPC method name.
+  </ParamField>
+
+<ParamField body='params' type='object' default={[""]} placeholder='[""]'>
+  The parameters for method broadcast_tx_async: [tx].
+  
+  Positional parameters for <code>broadcast_tx_async</code>:
+  <ul>
+  <li><code>params[]</code>: The transaction.</li>
+  </ul>
+</ParamField>
+
+### Returns
+
+<ResponseField name='result' type='object'>
+  Response from checkTx.
+</ResponseField>
+
+<RequestExample>
+
+```bash Curl
+curl --request POST \
+  --url https://api.uniblock.dev/uni/v1/json-rpc?chainId=137 \
+  --header 'content-type: application/json' \
+  --data '{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "broadcast_tx_async",
+    "params": [
+      ""
+    ]
+  }'
+```
+
+</RequestExample>
+<ResponseExample>
+
+```json Success
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "code": "0",
+    "data": "",
+    "log": "",
+    "codespace": "ibc",
+    "hash": "0D33F2F03A5234F38706E43004489E061AC40A2E"
+  }
+}
+```
+
+</ResponseExample>

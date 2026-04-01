@@ -1,0 +1,59 @@
+---
+title: 'WebSockets'
+description: 'Real-time streaming connections to blockchain providers through Uniblock.'
+---
+
+Uniblock WebSockets give you streaming access to supported providers through a single authentication layer. Unified billing, consistent auth, no separate provider credentials.
+
+## Supported providers
+
+| Provider | Use case |
+|----------|----------|
+| Alchemy | EVM chain subscriptions (new blocks, pending transactions, logs) |
+| Ankr | Multi-chain WebSocket streams |
+| CoinGecko | Real-time market data streams |
+| Helius | Solana account and transaction subscriptions |
+
+## How it works
+
+WebSocket connections use a two-step handshake:
+
+1. **Validate** — Call the provider's HTTP validation endpoint with your `X-API-KEY` header
+2. **Connect** — Open a WSS connection to the matching WebSocket endpoint
+3. **Subscribe** — Send the provider-specific subscription payload
+
+This validation step confirms your API key and parameters before establishing the long-lived connection.
+
+## Authentication
+
+All WebSocket requests require the `X-API-KEY` header:
+
+```
+X-API-KEY: YOUR_API_KEY
+```
+
+Include this header in both the HTTP validation request and the WebSocket upgrade request.
+
+## Pricing
+
+WebSocket costs are calculated per response received:
+
+**Formula:** `0.1 CU x 3181.819` per response
+
+Actual usage depends on the volume of events your subscriptions generate. High-frequency subscriptions (e.g., pending transactions on Ethereum mainnet) will consume more compute units.
+
+## Connection limits
+
+Connection limits vary by provider and plan. Monitor your active connections in the [dashboard](https://dashboard.uniblock.dev).
+
+## Getting started
+
+1. Choose a provider from the supported list above
+2. Call the HTTP validation endpoint with your API key
+3. Open a WebSocket connection to the matching WSS endpoint
+4. Send your subscription payload
+5. Process incoming messages
+
+<Note>
+  Test the HTTP validation step in a tool like Postman before building a persistent WebSocket connection in your application.
+</Note>

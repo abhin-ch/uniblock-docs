@@ -1,0 +1,48 @@
+---
+title: 'Transaction API'
+description: 'Query transaction history, individual transactions, and block data.'
+---
+
+The Transaction API provides structured access to on-chain transaction data across EVM chains.
+
+**Base path:** `/uni/v1/`
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/transactions` | GET | Transaction history for a wallet address |
+| `/transaction` | GET | Single transaction by hash |
+| `/block/transactions` | GET | All transactions in a specific block |
+
+## Example: Get wallet transaction history
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/transactions?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045&limit=10" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "transactions": [
+    {
+      "hash": "0xabc...",
+      "from": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+      "to": "0x456...",
+      "value": "1000000000000000000",
+      "valueFormatted": "1.0",
+      "timestamp": 1640995200,
+      "timestampISO": "2022-01-01T00:00:00Z",
+      "blockNumber": 13916166,
+      "gasUsed": "21000"
+    }
+  ]
+}
+```
+
+Timestamps are provided in both Unix (seconds) and ISO 8601 formats. Values include both raw wei and formatted ETH amounts.
+
+## Supported chains
+
+Transaction endpoints support all major EVM chains. See [Supported Chains](/chains/supported-chains) for the full list.

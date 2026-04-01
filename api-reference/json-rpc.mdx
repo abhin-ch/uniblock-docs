@@ -1,0 +1,89 @@
+---
+title: 'JSON-RPC Overview'
+description: 'Standard JSON-RPC methods across 300+ chains with auto-routing and failover.'
+---
+
+import { ChainDirectory } from "/snippets/ChainDirectory.jsx"
+
+The JSON-RPC endpoint gives you direct access to standard Ethereum JSON-RPC methods across 300+ blockchains. One endpoint, one auth header, any chain.
+
+**Endpoint:** `POST https://api.uniblock.dev/uni/v1/json-rpc?chainId={chainId}`
+
+## How it works
+
+Send standard JSON-RPC 2.0 payloads to the Uniblock endpoint with a `chainId` parameter. Uniblock routes the request to the best available provider for that chain and method.
+
+```bash Get latest block number on Ethereum
+curl -X POST "https://api.uniblock.dev/uni/v1/json-rpc?chainId=1" \
+  -H "Content-Type: application/json" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -d '{
+    "jsonrpc": "2.0",
+    "method": "eth_blockNumber",
+    "params": [],
+    "id": 1
+  }'
+```
+
+```json Response
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": "0x134a1b0"
+}
+```
+
+## Common methods
+
+| Method | Description |
+|--------|-------------|
+| `eth_blockNumber` | Latest block number |
+| `eth_getBalance` | Native token balance for an address |
+| `eth_getBlockByNumber` | Block data by block number |
+| `eth_getTransactionByHash` | Transaction data by hash |
+| `eth_getTransactionReceipt` | Transaction receipt with logs |
+| `eth_getTransactionCount` | Number of transactions sent from an address |
+| `eth_gasPrice` | Current gas price |
+| `eth_estimateGas` | Estimated gas for a transaction |
+| `eth_chainId` | Chain ID of the connected network |
+| `eth_getLogs` | Event logs matching a filter |
+| `eth_call` | Execute a read-only contract call |
+| `eth_sendRawTransaction` | Submit a signed transaction |
+
+## Batch requests
+
+Send up to 1,000 JSON-RPC calls in a single batch:
+
+```bash Batch request
+curl -X POST "https://api.uniblock.dev/uni/v1/json-rpc?chainId=1" \
+  -H "Content-Type: application/json" \
+  -H "X-API-KEY: YOUR_API_KEY" \
+  -d '[
+    {"jsonrpc": "2.0", "method": "eth_blockNumber", "params": [], "id": 1},
+    {"jsonrpc": "2.0", "method": "eth_gasPrice", "params": [], "id": 2}
+  ]'
+```
+
+<Note>
+  Batches exceeding 1,000 calls return error `UR-400-10`. Split large batches into smaller requests.
+</Note>
+
+## Changing chains
+
+Switch chains by changing the `chainId` parameter. The endpoint and auth stay the same:
+
+```bash Polygon
+curl -X POST "https://api.uniblock.dev/uni/v1/json-rpc?chainId=137" ...
+```
+
+```bash Arbitrum
+curl -X POST "https://api.uniblock.dev/uni/v1/json-rpc?chainId=42161" ...
+```
+
+```bash Base
+curl -X POST "https://api.uniblock.dev/uni/v1/json-rpc?chainId=8453" ...
+```
+
+## Supported chains
+
+Browse all 197 supported chains on the [Supported Chains](/api-reference/supported-chains) page.

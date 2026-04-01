@@ -1,0 +1,61 @@
+---
+title: 'MCP Server'
+description: 'Give AI agents access to onchain data through Uniblock MCP.'
+---
+
+The Uniblock MCP server lets AI agents (Claude, Cursor, Windsurf, Gemini, and other MCP-compatible clients) query blockchain data using Uniblock's Unified API endpoints.
+
+<Note>
+  This is a public MCP server. No API key is required, but resources are shared. For production workloads, use the API directly with your own key.
+</Note>
+
+## Setup
+
+**Prerequisite:** Node.js installed on your machine.
+
+Add the following to your MCP client's config file:
+
+```json
+{
+  "mcpServers": {
+    "uniblock": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://uniblock-api-mcp.floral-tooth-bcc0.workers.dev/mcp"
+      ]
+    }
+  }
+}
+```
+
+Restart your MCP client. The Uniblock tools should now be available.
+
+## Where is the config file?
+
+| Client | Config location |
+|--------|----------------|
+| Claude Code | `~/.claude/claude_desktop_config.json` |
+| Claude Desktop | Settings > Developer > MCP Servers |
+| Cursor | `.cursor/mcp.json` in your project root |
+| Windsurf | `~/.windsurf/mcp_config.json` |
+| VS Code (Copilot) | `.vscode/mcp.json` in your project root |
+
+## What it can do
+
+Once connected, your AI agent can:
+
+- Query token balances, metadata, and prices on any chain
+- Look up NFT ownership, metadata, and collection data
+- Fetch transaction history for any wallet
+- Get real-time market data and trending tokens
+- Access all Unified API endpoints through natural language
+
+All Unified API endpoints are supported. Direct API support is coming soon.
+
+## Example prompts
+
+- "What tokens does 0xd8dA...96045 hold on Ethereum?"
+- "Get the floor price for Bored Ape Yacht Club"
+- "What's the current price of USDC?"
+- "Show me the last 10 transactions for this wallet on Polygon"

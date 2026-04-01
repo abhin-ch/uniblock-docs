@@ -1,0 +1,54 @@
+---
+title: 'Authentication'
+description: 'How to authenticate requests to the Uniblock API.'
+---
+
+Every request to Uniblock requires an API key passed in the `X-API-KEY` header.
+
+## Get your API key
+
+1. Sign in to the [Uniblock dashboard](https://dashboard.uniblock.dev)
+2. Create a project (or select an existing one)
+3. Copy the API key from your project's **Overview** page
+
+## Use it in requests
+
+Include the key in every request header:
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```javascript
+const res = await fetch("https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", {
+  headers: { "X-API-KEY": "YOUR_API_KEY" },
+});
+```
+
+## Key details
+
+- **Header name**: `X-API-KEY`
+- **Scope**: Each key is tied to a single project
+- **Rate limits**: Determined by your [plan](/resources/pricing-plans), applied per key
+- **Rotation**: Generate a new key in the dashboard at any time — the old key is immediately invalidated
+
+## Base URL
+
+All API requests use the same base:
+
+```
+https://api.uniblock.dev/uni/v1/
+```
+
+Append the endpoint path and query parameters. The routing layer handles provider selection automatically.
+
+## Common mistakes
+
+| Problem | Fix |
+|---------|-----|
+| `401 Unauthorized` | Check that `X-API-KEY` is in the header (not query string) and the key is valid |
+| `429 Too Many Requests` | You've hit your plan's rate limit. Retry with backoff or [upgrade your plan](/resources/pricing-plans) |
+| Wrong chain data | Verify `chainId` is correct — use numeric IDs (`1` for Ethereum, `137` for Polygon) |
+| Invalid address | EVM addresses must be 0x-prefixed and checksummed. Solana uses base58 |

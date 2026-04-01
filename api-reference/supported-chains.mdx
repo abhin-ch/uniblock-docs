@@ -1,0 +1,20 @@
+---
+title: 'Supported Chains'
+description: 'Browse all 197 chains supported by Uniblock JSON-RPC. Search by name or chain ID.'
+---
+
+import { ChainDirectory } from "/snippets/ChainDirectory.jsx"
+
+Search and browse all supported chains. Click any chain to see its full API reference with supported methods and examples.
+
+<ChainDirectory />
+
+## Non-EVM chains
+
+For chains with non-standard RPC interfaces:
+
+- **Solana** — Supported via `chainId=solana`. Uses Solana JSON-RPC methods.
+- **Stellar** — Supported via the Stellar HTTP API endpoints.
+- **TON** — Supported via TON HTTP API endpoints.
+
+See the [Direct API](/api-reference/direct-api) for provider-specific endpoints on these chains.

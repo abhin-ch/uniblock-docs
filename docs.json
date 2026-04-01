@@ -1,0 +1,163 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "appearance": {
+    "default": "light"
+  },
+  "name": "Uniblock Docs",
+  "colors": {
+    "primary": "#1FB6FF",
+    "light": "#1FB6FF",
+    "dark": "#1FB6FF"
+  },
+  "fonts": {
+    "heading": {
+      "family": "Geist",
+      "source": "/fonts/GeistVF.woff2",
+      "format": "woff2",
+      "weight": 700
+    },
+    "body": {
+      "family": "Geist",
+      "source": "/fonts/GeistVF.woff2",
+      "format": "woff2",
+      "weight": 400
+    }
+  },
+  "logo": {
+    "light": "/uniblock-logo-main-black.svg",
+    "dark": "/uniblock-logo-main-blue.svg"
+  },
+  "favicon": "/favicon-svg.svg",
+  "layout": "sidenav",
+  "sidebar": {
+    "width": 220
+  },
+  "css": "/custom.css",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "get-started",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/auto-routing",
+              "concepts/data-handling",
+              "concepts/providers"
+            ]
+          },
+          {
+            "group": "Platform",
+            "pages": [
+              "platform/dashboard",
+              "platform/mcp",
+              "platform/error-codes",
+              "platform/rate-limits"
+            ]
+          },
+          {
+            "group": "Resources",
+            "pages": [
+              "resources/pricing-plans",
+              "resources/compute-units",
+              "resources/official-domains"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Unified API",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "Endpoints",
+            "pages": [
+              "api-reference/token",
+              "api-reference/nft",
+              "api-reference/transactions",
+              "api-reference/market-data",
+              "api-reference/scan"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "JSON-RPC",
+        "groups": [
+          {
+            "group": "JSON-RPC",
+            "pages": [
+              "api-reference/json-rpc",
+              "api-reference/supported-chains"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Direct API",
+        "groups": [
+          {
+            "group": "Direct API",
+            "pages": [
+              "api-reference/direct-api"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Real-time",
+        "groups": [
+          {
+            "group": "Real-time",
+            "pages": [
+              "api-reference/webhooks",
+              "api-reference/websockets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Chains",
+        "groups": [
+          {
+            "group": "Chains",
+            "pages": [
+              "chains/overview",
+              "resources/chains/supported-chains",
+              "resources/chains/supported-json-rpc-chains",
+              "resources/chains/supported-market-data-chains"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://dashboard.uniblock.dev"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/Uniblock-dev",
+      "website": "https://uniblock.dev"
+    }
+  }
+}

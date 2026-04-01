@@ -1,0 +1,72 @@
+---
+title: 'Token API'
+description: 'Query token balances, metadata, prices, transfers, and allowances across EVM chains.'
+---
+
+The Token API provides structured endpoints for ERC-20 token data. All responses are normalized — same format regardless of upstream provider.
+
+**Base path:** `/uni/v1/token/`
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/token/balances` | GET | All token balances for a wallet address |
+| `/token/metadata` | GET | Token name, symbol, decimals, and total supply |
+| `/token/price` | GET | Current token price in USD |
+| `/token/transfers` | GET | Token transfer history for an address |
+| `/token/allowances` | GET | ERC-20 allowances granted by an address |
+| `/token/activity` | GET | Recent token activity for a wallet |
+
+## Example: Get token balances
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/balances?chainId=1&address=0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "data": [
+    {
+      "tokenAddress": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "symbol": "USDC",
+      "balance": "1000000000",
+      "decimals": 6,
+      "balanceFormatted": "1000.00"
+    }
+  ]
+}
+```
+
+## Example: Get token metadata
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/token/metadata?chainId=1&contractAddress=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+```json Response
+{
+  "name": "USD Coin",
+  "symbol": "USDC",
+  "decimals": 6,
+  "totalSupply": "43182937462194521"
+}
+```
+
+## Supported chains
+
+Token endpoints are available on all major EVM chains including Ethereum, Polygon, Arbitrum, Base, Optimism, BNB Chain, Avalanche, and more. See [Supported Chains](/chains/supported-chains) for the full list.
+
+## Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `chainId` | string | Yes | Numeric chain ID (e.g., `1` for Ethereum) |
+| `address` | string | Varies | Wallet address to query |
+| `contractAddress` | string | Varies | Token contract address |
+| `limit` | number | No | Max results per page (default varies by endpoint) |
+| `cursor` | string | No | Pagination cursor from previous response |

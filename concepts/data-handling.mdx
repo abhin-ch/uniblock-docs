@@ -1,0 +1,104 @@
+---
+title: 'Data Handling'
+description: 'How Uniblock normalizes responses, verifies data across providers, and fills coverage gaps.'
+---
+
+Every provider returns data differently. Uniblock handles three problems so you don't have to: inconsistent formats, incorrect data, and incomplete coverage.
+
+## Normalization
+
+Different providers return the same data in incompatible formats. Uniblock normalizes every response into a consistent schema before it reaches your code.
+
+**Token balances — what providers actually return:**
+
+| Provider | Balance | Decimals | Formatted |
+|----------|---------|----------|-----------|
+| Alchemy | `"1000000000"` (string) | Separate field | Not included |
+| Moralis | `1000000000` (number) | Separate field | Not included |
+| Covalent | `"1000.00"` (formatted) | Included in value | Already formatted |
+
+**What Uniblock returns:**
+
+```json
+{
+  "balance": "1000000000",
+  "decimals": 6,
+  "balanceFormatted": "1000.00"
+}
+```
+
+Same structure, every time, regardless of which provider served the request.
+
+### What gets normalized
+
+| Data | Provider variations | Uniblock format |
+|------|-------------------|----------------|
+| Balances | String, number, formatted | String + formatted + decimals |
+| Timestamps | Unix (s), Unix (ms), ISO 8601 | Unix (s) + ISO string |
+| Addresses | Mixed case, lowercase, checksummed | Checksummed |
+| NFT metadata | Nested objects, stringified JSON, flat | Consistent flat structure + parsed attributes |
+| IPFS URLs | `ipfs://`, gateway URLs, raw CIDs | Both `ipfs://` URI and `https://` gateway |
+| Field names | camelCase, snake_case, PascalCase | camelCase |
+| Large numbers | Number (lossy), string, scientific notation | String (lossless) + formatted |
+
+### Code impact
+
+Without normalization you write provider-specific parsers:
+
+```javascript
+// Without Uniblock — different logic per provider
+if (provider === "alchemy") return response.tokenBalance;
+if (provider === "moralis") return response.balance.toString();
+if (provider === "covalent") return parseFloat(response.balance);
+```
+
+With Uniblock, one path handles everything:
+
+```javascript
+// With Uniblock — always the same
+const balance = data.balanceFormatted;
+```
+
+## Data consensus
+
+For critical operations, Uniblock queries multiple providers in parallel and compares their responses. If one provider returns an outlier, it gets filtered out.
+
+**Example:** Your app requests the ETH price.
+
+| Provider | Price |
+|----------|-------|
+| Provider A | $2,500.00 |
+| Provider B | $2,501.50 |
+| Provider C | $25,000.00 (outlier) |
+
+Uniblock detects Provider C's anomaly and returns the consensus value of ~$2,500.
+
+**When to rely on consensus:**
+- Financial data where accuracy directly affects user money
+- Balance checks before high-value transfers
+- Compliance and audit scenarios
+
+<Note>
+  Data consensus adds ~100-200ms of latency since it queries multiple providers in parallel. It's enabled by default — Uniblock applies it automatically where it matters.
+</Note>
+
+## Data polyfill
+
+Some providers have incomplete coverage — missing chains, gaps in historical data, or partial NFT metadata. Uniblock detects these gaps and fills them from other providers automatically.
+
+**Common scenarios:**
+
+| Gap | What Uniblock does |
+|-----|-------------------|
+| Provider A covers Ethereum but not Polygon | Routes Polygon requests to Provider B |
+| Provider C has recent transactions but no historical data | Backfills from Provider D |
+| NFT metadata is missing image URL | Enriches from alternative provider |
+
+**Result:** You always get complete data without manual provider switching or gap detection.
+
+## Best practices
+
+- **Use normalized fields directly** — don't re-parse or transform them
+- **Use string balance fields** for calculations — JavaScript `Number` loses precision above 2^53
+- **Use `balanceFormatted`** for display — it's already human-readable
+- **Don't mix Uniblock responses with raw provider data** — format differences will cause bugs

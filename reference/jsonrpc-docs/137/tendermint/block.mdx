@@ -1,0 +1,112 @@
+---
+title: 'block'
+description: 'Get block at a specified height.'
+api: 'POST https://api.uniblock.dev/uni/v1/json-rpc'
+playground: 'interactive' 
+---
+
+import { MethodSidebar } from "/snippets/MethodSidebar.jsx"
+
+<MethodSidebar />
+
+### Parameters
+
+  <ParamField query='chainId' type='string' default='137' required>
+    Unique identifier for a blockchain network.
+  </ParamField>
+  <ParamField body='id' type='number' default={1} required>
+    Request identifier used to match responses.
+  </ParamField>
+  <ParamField body='jsonrpc' type='string' default='2.0' required>
+    JSON-RPC version.
+  </ParamField>
+  <ParamField body='method' type='string' default='block' required>
+    JSON-RPC method name.
+  </ParamField>
+
+<ParamField body='params' type='object' default={[1]} placeholder='[1]'>
+  The parameters for method block: [height].
+  
+  Positional parameters for <code>block</code>:
+  <ul>
+  <li><code>params[]</code>: Integer - height to return. If no height is provided, it will fetch the latest block.</li>
+  </ul>
+</ParamField>
+
+### Returns
+
+<ResponseField name='result' type='object'>
+  Block information.
+</ResponseField>
+
+<RequestExample>
+
+```bash Curl
+curl --request POST \
+  --url https://api.uniblock.dev/uni/v1/json-rpc?chainId=137 \
+  --header 'content-type: application/json' \
+  --data '{
+    "id": 1,
+    "jsonrpc": "2.0",
+    "method": "block",
+    "params": [
+      1
+    ]
+  }'
+```
+
+</RequestExample>
+<ResponseExample>
+
+```json Success
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "block_id": {
+      "hash": "112BC173FD838FB68EB43476816CD7B4C6661B6884A9E357B417EE957E1CF8F7",
+      "parts": {
+        "total": 1,
+        "hash": "38D4B26B5B725C4F13571EFE022C030390E4C33C8CF6F88EDD142EA769642DBD"
+      }
+    },
+    "block": {
+      "header": {
+        "version": {
+          "__truncated": true
+        },
+        "chain_id": "cosmoshub-2",
+        "height": "12",
+        "time": "2019-04-22T17:01:51.701356223Z",
+        "last_block_id": {
+          "__truncated": true
+        },
+        "last_commit_hash": "21B9BC845AD2CB2C4193CDD17BFC506F1EBE5A7402E84AD96E64171287A34812",
+        "data_hash": "970886F99E77ED0D60DA8FCE0447C2676E59F2F77302B0C4AA10E1D02F18EF73",
+        "validators_hash": "D658BFD100CA8025CFD3BECFE86194322731D387286FBD26E059115FD5F2BCA0",
+        "__truncated": true
+      },
+      "data": [
+        "yQHwYl3uCkKoo2GaChRnd+THLQ2RM87nEZrE19910Z28ABIUWW/t8AtIMwcyU0sT32RcMDI9GF0aEAoFdWF0b20SBzEwMDAwMDASEwoNCgV1YXRvbRIEMzEw..."
+      ],
+      "evidence": [
+        {
+          "__truncated": true
+        }
+      ],
+      "last_commit": {
+        "height": 0,
+        "round": 0,
+        "block_id": {
+          "__truncated": true
+        },
+        "signatures": [
+          "..."
+        ]
+      }
+    }
+  }
+}
+```
+
+</ResponseExample>

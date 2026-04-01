@@ -1,0 +1,85 @@
+---
+title: 'Webhooks'
+description: 'Receive real-time notifications for blockchain events without polling.'
+---
+
+Webhooks send signed HTTP POST requests to your server when blockchain events occur — transactions, token transfers, contract events, and more. No polling needed.
+
+## Supported chains
+
+- Ethereum (Mainnet, Sepolia)
+- Arbitrum (Mainnet, Sepolia)
+- Optimism (Mainnet, Sepolia)
+- Polygon (Mainnet, Amoy)
+- zkSync (Mainnet, Sepolia)
+- Base (Mainnet, Sepolia)
+- Avalanche C-Chain
+- BNB Chain (Mainnet, Testnet)
+- Fantom (Opera, Testnet)
+- Gnosis (Mainnet, Chiado)
+- Solana
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/webhook/address-activity` | POST | Track activity for specific addresses |
+| `/webhook/contract-event` | POST | Monitor specific contract events |
+| `/webhook/solana-address-activity` | POST | Track Solana address activity |
+| `/webhook/{id}` | PUT | Update an existing webhook |
+
+## Webhook types
+
+### Address activity
+
+Triggers when a specified address sends or receives a transaction, token transfer, or NFT transfer.
+
+```json Payload example
+{
+  "webhookId": "wh_abc123",
+  "eventType": "address.activity",
+  "chainId": "1",
+  "data": {
+    "address": "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045",
+    "transactionHash": "0x123...",
+    "blockNumber": 18500000,
+    "value": "1000000000000000000"
+  }
+}
+```
+
+### Contract events
+
+Triggers when a specific smart contract emits a matching event log.
+
+Use cases: monitoring ERC-20 transfers, NFT mints, DEX swaps, or any custom contract event.
+
+### Templates
+
+Pre-built templates for common use cases:
+
+| Template | Description |
+|----------|-------------|
+| Token transfers | Any ERC-20 token transfer |
+| NFT transfers | ERC-721/1155 transfers |
+| USDT events | Tether contract activity |
+| USDC events | USD Coin contract activity |
+| DAI events | DAI stablecoin activity |
+
+## Setting up a webhook
+
+1. Go to your project in the [Uniblock dashboard](https://dashboard.uniblock.dev)
+2. Navigate to **Webhooks**
+3. Click **Create Webhook**
+4. Choose the webhook type (address activity or contract event)
+5. Configure the chain, addresses, and filters
+6. Enter your server's callback URL
+7. Save and activate
+
+Webhook payloads are signed so you can verify they came from Uniblock.
+
+## Best practices
+
+- **Respond with 2xx quickly** — Uniblock expects a response within 5 seconds. Process the payload asynchronously.
+- **Handle duplicates** — Webhooks may be delivered more than once. Use the `webhookId` and event data to deduplicate.
+- **Verify signatures** — Check the webhook signature header to confirm the payload is authentic.

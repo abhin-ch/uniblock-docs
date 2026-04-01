@@ -1,0 +1,31 @@
+---
+title: 'Scan API'
+description: 'Block explorer data — gas estimation, contract verification, native token supply, and transaction status.'
+---
+
+The Scan API provides block explorer functionality through providers like Etherscan and Blockscout.
+
+**Base path:** `/uni/v1/scan/`
+
+## Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/scan/native-supply` | GET | Native token total supply |
+| `/scan/native-price` | GET | Native token price (e.g., ETH price) |
+| `/scan/gas-estimate` | GET | Current gas price estimation |
+| `/scan/transaction-status` | GET | Transaction execution status |
+| `/scan/contract-verified` | GET | Whether a contract is verified |
+| `/scan/contract-source` | GET | Verified contract source code |
+
+## Example: Get gas estimate
+
+```bash
+curl -X GET \
+  "https://api.uniblock.dev/uni/v1/scan/gas-estimate?chainId=1" \
+  -H "X-API-KEY: YOUR_API_KEY"
+```
+
+## Supported chains
+
+Scan endpoints are available on chains with block explorer integrations. See [Supported Chains](/chains/supported-chains) for coverage details.

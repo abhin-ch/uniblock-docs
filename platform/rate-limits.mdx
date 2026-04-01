@@ -1,0 +1,48 @@
+---
+title: 'Rate Limits'
+description: 'How rate limits work, what 429 means, and how to handle it.'
+---
+
+If you receive a `429 Too Many Requests`, your project has exceeded the request rate for your current Uniblock plan.
+
+```json
+{
+  "error": {
+    "code": 429,
+    "message": "Too Many Requests"
+  }
+}
+```
+
+## Key facts
+
+- Rate limits are per API key, not per provider
+- A `429` means **your Uniblock plan limit** is exceeded — it does not mean the API is down
+- Backup providers do not help with `429` — this is your plan's ceiling, not a provider issue
+- Requests resume normally once your traffic falls within the allowed rate window
+
+## What to do
+
+1. **Retry with backoff** — exponential backoff (1s, 2s, 4s) prevents immediate re-throttling
+2. **Reduce request frequency** — batch requests, lower polling rates, or cache responses
+3. **Check your usage** — the [dashboard](https://dashboard.uniblock.dev) shows real-time request volume
+4. **Upgrade your plan** — if you need sustained higher throughput, [upgrade](/resources/pricing-plans)
+
+## Rate limits by plan
+
+| Plan | Throughput |
+|------|-----------|
+| Startup | 1,000 CU/s |
+| Growth | 2,000 CU/s |
+| Pro | 8,000 CU/s |
+| Business | 20,000 CU/s |
+| Enterprise | Custom |
+
+See [Pricing Plans](/resources/pricing-plans) for full plan details and [Compute Units](/resources/compute-units) for per-endpoint costs.
+
+## 429 vs. provider rate limits
+
+| Scenario | What happens |
+|----------|-------------|
+| **Provider** rate limit (e.g., Alchemy's own limit) | Uniblock auto-routes to backup provider. You don't see an error. |
+| **Uniblock** rate limit (your plan limit) | You receive `429`. Backups don't help — throttle your request rate. |

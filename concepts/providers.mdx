@@ -1,0 +1,67 @@
+---
+title: 'Providers'
+description: 'The 30+ upstream providers Uniblock routes through, and how to bring your own API keys.'
+---
+
+Uniblock integrates with 30+ blockchain data providers. By default, Uniblock manages all provider access — you don't need accounts with any of them. But you can also bring your own provider keys for custom routing.
+
+## Integrated providers
+
+| Provider | Coverage | Documentation |
+|----------|----------|---------------|
+| Alchemy | EVM, Solana (134 chains) | [docs.alchemy.com](https://docs.alchemy.com) |
+| QuickNode | EVM, Solana, Bitcoin | [quicknode.com/docs](https://www.quicknode.com/docs) |
+| Infura | EVM (Ethereum, Polygon, etc.) | [docs.infura.io](https://docs.infura.io) |
+| Moralis | EVM, Solana | [docs.moralis.io](https://docs.moralis.io) |
+| Covalent | EVM (200+ chains) | [goldrush.dev/docs](https://goldrush.dev/docs) |
+| Ankr | EVM, Solana | [ankr.com/docs](https://www.ankr.com/docs) |
+| Helius | Solana | [docs.helius.dev](https://docs.helius.dev) |
+| Tatum | EVM, Bitcoin, Solana | [docs.tatum.io](https://docs.tatum.io) |
+| Chainstack | EVM, Solana | [docs.chainstack.com](https://docs.chainstack.com) |
+| CoinGecko | Market data | [coingecko.com/api](https://www.coingecko.com/api/documentation) |
+| CoinMarketCap | Market data | [coinmarketcap.com/api](https://coinmarketcap.com/api) |
+| Defined | DeFi analytics | [docs.defined.fi](https://docs.defined.fi) |
+| Etherscan | Ethereum block explorer | [docs.etherscan.io](https://docs.etherscan.io) |
+| Blockscout | Multi-chain explorer | [docs.blockscout.com](https://docs.blockscout.com) |
+| DRPC | EVM | [drpc.org/docs](https://drpc.org/docs) |
+| Nodies | EVM | [nodies.app](https://www.nodies.app) |
+| OnFinality | Multi-chain | [onfinality.io/docs](https://documentation.onfinality.io) |
+| Shyft | Solana | [docs.shyft.to](https://docs.shyft.to) |
+| Thirdweb | EVM | [portal.thirdweb.com](https://portal.thirdweb.com) |
+
+For the complete list with endpoint counts and compute unit costs, see [Compute Units](/resources/compute-units).
+
+## Bring your own key (BYOK)
+
+You can add your own provider API keys in the Uniblock dashboard. This lets you:
+
+- **Use your existing provider credits** before consuming Uniblock compute units
+- **Control routing priority** — set which providers are tried first
+- **Keep Uniblock as a fallback** — your keys are primary, Uniblock's pool is the safety net
+
+### Setup
+
+1. Go to [dashboard.uniblock.dev](https://dashboard.uniblock.dev) and open your project
+2. Navigate to **Integrations**
+3. Add your provider API key (e.g., Alchemy, Infura, QuickNode)
+4. Set the priority order for your fallback list
+
+### How it works with routing
+
+When you add custom keys, the fallback chain becomes:
+
+```
+Your request
+  → Your Alchemy key (primary)
+  → Your Infura key (backup #1)
+  → Uniblock auto-routing (final fallback)
+```
+
+If your Alchemy key hits its own rate limit or fails, the request seamlessly moves to Infura. If both fail, Uniblock's internal provider pool catches it.
+
+### Managing keys
+
+- **Add keys** in the dashboard Integrations page
+- **Reorder priority** by dragging providers in the fallback list
+- **Remove keys** at any time — Uniblock auto-routing takes over immediately
+- **Monitor usage** in the Analytics section to see which providers are serving your requests
