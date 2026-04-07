@@ -36,6 +36,8 @@ description: A list of all supported endpoint groups by service (with estimated 
 
 ## Details
 
+Endpoint level CU breakdown per provider.
+
 ## Alchemy
 
 - **Endpoint Groups:** 5
@@ -88,25 +90,77 @@ description: A list of all supported endpoint groups by service (with estimated 
 |---|---|---|
 | `TransactionByHash` | `/transaction` | 40 |
 
-## AllThatNode
+## JSONRPC Providers
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
+The following providers each offer a single `JsonRpc` endpoint at **30 CU**.
+
+### AllThatNode
+
 - **Chains:** 2 (`1001`, `8217`)
-
-### JsonRpc — 1 endpoint
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
 | `JsonRpc` | `/json-rpc` | 30 |
 
-## Ankr
+### Ankr
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
 - **Chains:** 100 (`1`, `10`, `14`, `40`, `50`, `51`, `56`, `57`, `97`, `100`, `137`, `146`, `196`, `223`, `239`, `250`, `266`, `300`, `314`, `324`, …)
 
-### JsonRpc — 1 endpoint
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### DRPC
+
+- **Chains:** 16 (`88`, `146`, `169`, `196`, `388`, `1625`, `4217`, `43111`, `57054`, `57073`, `80069`, `80094`, `543210`, `737373`, `743111`, `747474`)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Dwellir
+
+- **Chains:** 65 (`1`, `10`, `25`, `56`, `81`, `88`, `97`, `100`, `130`, `137`, `143`, `169`, `204`, `288`, `324`, `336`, `369`, `480`, `545`, `592`, …)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Infura
+
+- **Chains:** 15 (`1`, `10`, `8453`, `42161`, `42220`, `43114`, `59141`, `59144`, `80002`, `81457`, `84532`, `421614`, `11155111`, `11155420`, `11297108109`)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Nodies
+
+- **Chains:** 29 (`1`, `10`, `56`, `100`, `122`, `137`, `250`, `1088`, `1101`, `1328`, `1329`, `2222`, `5000`, `7070`, `8217`, `8453`, `23888`, `42161`, `43114`, `57073`, …)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### OnFinality
+
+- **Chains:** 1 (`stellar-soroban`)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Pokt
+
+- **Chains:** 9 (`100`, `248`, `288`, `4689`, `9001`, `1666600000`, `osmosis`, `celestia`, `pokt`)
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Thirdweb
+
+- **Chains:** 2 (`7000`, `7001`)
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
@@ -161,13 +215,55 @@ description: A list of all supported endpoint groups by service (with estimated 
 |---|---|---|
 | `TonHttp` | `/ton-http/*path` | 40 |
 
-## CoinGecko
+## QuickNode
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 7
+- **Endpoint Groups:** 3
+- **Total Endpoints:** 3
+- **Chains:** 39 (`1`, `10`, `56`, `100`, `137`, `250`, `324`, `397`, `398`, `999`, `2741`, `2810`, `2818`, `5000`, `8453`, `10143`, `11124`, `42161`, `42170`, `42220`, …)
+
+### JsonRpc — 1 endpoint
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### StellarHttp — 1 endpoint
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `StellarHttp` | `/stellar-http/*path` | 100 |
+
+### TonHttp — 1 endpoint
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `TonHttp` | `/ton-http/*path` | 100 |
+
+## Uniblock
+
+- **Endpoint Groups:** 2
+- **Total Endpoints:** 2
+- **Chains:** 142 (`1`, `10`, `14`, `25`, `30`, `31`, `50`, `51`, `56`, `61`, `66`, `97`, `100`, `122`, `130`, `137`, `143`, `146`, `151`, `199`, …)
+
+### JsonRpc — 1 endpoint
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `JsonRpc` | `/json-rpc` | 30 |
+
+### Token — 1 endpoint
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `TokenMetadata` | `/token/metadata` | 35 |
+
+## Market Data Providers
+
+### CoinGecko
+
 - **Chains:** 7 (`1`, `56`, `137`, `250`, `42161`, `42220`, `43114`)
 
-### MarketData — 7 endpoints
+#### MarketData — 7 endpoints
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
@@ -179,13 +275,11 @@ description: A list of all supported endpoint groups by service (with estimated 
 | `MarketDataTokenHistorySnapshot` | `/market-data/history` | 2600 |
 | `MarketDataTrendingTokens` | `/market-data/trending` | 2600 |
 
-## CoinMarketCap
+### CoinMarketCap
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 6
 - **Chains:** 9 (`1`, `56`, `97`, `137`, `250`, `42161`, `42220`, `43114`, `11155111`)
 
-### MarketData — 6 endpoints
+#### MarketData — 6 endpoints
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
@@ -196,53 +290,11 @@ description: A list of all supported endpoint groups by service (with estimated 
 | `MarketDataTokenHistorySnapshot` | `/market-data/history` | 6365 |
 | `MarketDataTrendingTokens` | `/market-data/trending` | 3180 |
 
-## Covalent
+### CryptoCompare
 
-- **Endpoint Groups:** 3
-- **Total Endpoints:** 19
-- **Chains:** 48 (`1`, `10`, `25`, `56`, `97`, `100`, `137`, `248`, `250`, `288`, `300`, `324`, `1088`, `1101`, `1284`, `1285`, `1329`, `2020`, `2442`, `4002`, …)
-
-### Nft — 9 endpoints
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `NFTCollectionMetadata` | `/nft/collection-metadata` | 75000 |
-| `NFTCollectionRarity` | `/nft/collection/rarity` | 25000 |
-| `NFTCollectionTraits` | `/nft/collection/traits` | 10000 |
-| `NFTInCollection` | `/nft/nft-in-collection` | 75000 |
-| `NFTMetadata` | `/nft/metadata` | 10000 |
-| `NFTTraitAttributes` | `/nft/collection/trait/attributes` | 10000 |
-| `NFTTransfersByNft` | `/nft/transfers/nft` | 500 |
-| `WalletNFTBalance` | `/nft/balance` | 5000 |
-| `WalletNFTHolder` | `/nft/is-nft-holder` | 5000 |
-
-### Token — 8 endpoints
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `TokenHistoricalPrice` | `/token/price/historical` | 4855 |
-| `TokenMetadata` | `/token/metadata` | 5000 |
-| `TokenPrice` | `/token/price` | 4985 |
-| `WalletTokenActivity` | `/token/activity` | 2500 |
-| `WalletTokenAllowances` | `/token/allowances` | 9890 |
-| `WalletTokenBalance` | `/token/balance` | 5000 |
-| `WalletTokenHistoricalBalance` | `/token/balance/historical` | 5000 |
-| `WalletTokenTransfers` | `/token/transfers` | 5000 |
-
-### Transactions — 2 endpoints
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `TransactionsBlock` | `/transactions/block` | 12500 |
-| `WalletTransactions` | `/transactions` | 35270 |
-
-## CryptoCompare
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 3
 - **Chains:** 9 (`1`, `56`, `97`, `137`, `250`, `42161`, `42220`, `43114`, `11155111`)
 
-### MarketData — 3 endpoints
+#### MarketData — 3 endpoints
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
@@ -250,41 +302,25 @@ description: A list of all supported endpoint groups by service (with estimated 
 | `MarketDataMarketCap` | `/market-data/market-cap` | 3800 |
 | `MarketDataTrendingTokens` | `/market-data/trending` | 3800 |
 
-## Defined
+### Defined
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
 - **Chains:** 36 (`1`, `10`, `25`, `56`, `66`, `100`, `137`, `250`, `288`, `300`, `324`, `369`, `592`, `1088`, `1101`, `1284`, `1285`, `4689`, `8217`, `8453`, …)
 
-### MarketData — 1 endpoint
+#### MarketData — 1 endpoint
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
 | `MarketDataMarketChartPriceRange` | `/market-data/chart-price-range` | 3500 |
 
-## DRPC
+### SolScan
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 16 (`88`, `146`, `169`, `196`, `388`, `1625`, `4217`, `43111`, `57054`, `57073`, `80069`, `80094`, `543210`, `737373`, `743111`, `747474`)
+- **Chains:** 1 (`solana`)
 
-### JsonRpc — 1 endpoint
+#### Token — 1 endpoint
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-## Dwellir
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 65 (`1`, `10`, `25`, `56`, `81`, `88`, `97`, `100`, `130`, `137`, `143`, `169`, `204`, `288`, `324`, `336`, `369`, `480`, `545`, `592`, …)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
+| `TokenMetadata` | `/token/metadata` | 100 |
 
 ## EtherScan
 
@@ -359,17 +395,45 @@ description: A list of all supported endpoint groups by service (with estimated 
 |---|---|---|
 | `WalletTransactions` | `/transactions` | 5000 |
 
-## Infura
+## Covalent
 
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 15 (`1`, `10`, `8453`, `42161`, `42220`, `43114`, `59141`, `59144`, `80002`, `81457`, `84532`, `421614`, `11155111`, `11155420`, `11297108109`)
+- **Endpoint Groups:** 3
+- **Total Endpoints:** 19
+- **Chains:** 48 (`1`, `10`, `25`, `56`, `97`, `100`, `137`, `248`, `250`, `288`, `300`, `324`, `1088`, `1101`, `1284`, `1285`, `1329`, `2020`, `2442`, `4002`, …)
 
-### JsonRpc — 1 endpoint
+### Nft — 9 endpoints
 
 | Method | Endpoint | Est. CU |
 |---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
+| `NFTCollectionMetadata` | `/nft/collection-metadata` | 75000 |
+| `NFTCollectionRarity` | `/nft/collection/rarity` | 25000 |
+| `NFTCollectionTraits` | `/nft/collection/traits` | 10000 |
+| `NFTInCollection` | `/nft/nft-in-collection` | 75000 |
+| `NFTMetadata` | `/nft/metadata` | 10000 |
+| `NFTTraitAttributes` | `/nft/collection/trait/attributes` | 10000 |
+| `NFTTransfersByNft` | `/nft/transfers/nft` | 500 |
+| `WalletNFTBalance` | `/nft/balance` | 5000 |
+| `WalletNFTHolder` | `/nft/is-nft-holder` | 5000 |
+
+### Token — 8 endpoints
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `TokenHistoricalPrice` | `/token/price/historical` | 4855 |
+| `TokenMetadata` | `/token/metadata` | 5000 |
+| `TokenPrice` | `/token/price` | 4985 |
+| `WalletTokenActivity` | `/token/activity` | 2500 |
+| `WalletTokenAllowances` | `/token/allowances` | 9890 |
+| `WalletTokenBalance` | `/token/balance` | 5000 |
+| `WalletTokenHistoricalBalance` | `/token/balance/historical` | 5000 |
+| `WalletTokenTransfers` | `/token/transfers` | 5000 |
+
+### Transactions — 2 endpoints
+
+| Method | Endpoint | Est. CU |
+|---|---|---|
+| `TransactionsBlock` | `/transactions/block` | 12500 |
+| `WalletTransactions` | `/transactions` | 35270 |
 
 ## Moralis
 
@@ -419,66 +483,6 @@ description: A list of all supported endpoint groups by service (with estimated 
 |---|---|---|
 | `TransactionByHash` | `/transaction` | 75 |
 
-## Nodies
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 29 (`1`, `10`, `56`, `100`, `122`, `137`, `250`, `1088`, `1101`, `1328`, `1329`, `2222`, `5000`, `7070`, `8217`, `8453`, `23888`, `42161`, `43114`, `57073`, …)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-## OnFinality
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 1 (`stellar-soroban`)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-## Pokt
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 9 (`100`, `248`, `288`, `4689`, `9001`, `1666600000`, `osmosis`, `celestia`, `pokt`)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-## QuickNode
-
-- **Endpoint Groups:** 3
-- **Total Endpoints:** 3
-- **Chains:** 39 (`1`, `10`, `56`, `100`, `137`, `250`, `324`, `397`, `398`, `999`, `2741`, `2810`, `2818`, `5000`, `8453`, `10143`, `11124`, `42161`, `42170`, `42220`, …)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-### StellarHttp — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `StellarHttp` | `/stellar-http/*path` | 100 |
-
-### TonHttp — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `TonHttp` | `/ton-http/*path` | 100 |
-
 ## Shyft
 
 - **Endpoint Groups:** 5
@@ -517,18 +521,6 @@ description: A list of all supported endpoint groups by service (with estimated 
 | Method | Endpoint | Est. CU |
 |---|---|---|
 | `WalletTransactions` | `/transactions` | 1650 |
-
-## SolScan
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 1 (`solana`)
-
-### Token — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `TokenMetadata` | `/token/metadata` | 100 |
 
 ## Tatum
 
@@ -572,37 +564,9 @@ description: A list of all supported endpoint groups by service (with estimated 
 |---|---|---|
 | `TonHttp` | `/ton-http/*path` | 100 |
 
-## Thirdweb
-
-- **Endpoint Groups:** 1
-- **Total Endpoints:** 1
-- **Chains:** 2 (`7000`, `7001`)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-## Uniblock
-
-- **Endpoint Groups:** 2
-- **Total Endpoints:** 2
-- **Chains:** 142 (`1`, `10`, `14`, `25`, `30`, `31`, `50`, `51`, `56`, `61`, `66`, `97`, `100`, `122`, `130`, `137`, `143`, `146`, `151`, `199`, …)
-
-### JsonRpc — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `JsonRpc` | `/json-rpc` | 30 |
-
-### Token — 1 endpoint
-
-| Method | Endpoint | Est. CU |
-|---|---|---|
-| `TokenMetadata` | `/token/metadata` | 35 |
-
 ## AutoRoute
+
+AutoRoute is the unified aggregator — it routes requests across all supported providers automatically. CU costs are determined by the best-matching provider.
 
 - **Endpoint Groups:** 9
 - **Total Endpoints:** 69
@@ -721,5 +685,3 @@ description: A list of all supported endpoint groups by service (with estimated 
 | Method | Endpoint |
 |---|---|
 | `TransactionByHash` | `/transaction` |
-
-
