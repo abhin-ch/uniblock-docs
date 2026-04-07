@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__paper__get_screenshot",
+      "mcp__paper__get_children",
+      "mcp__paper__get_computed_styles",
+      "mcp__paper__get_node_info",
+      "mcp__paper__update_styles",
+      "mcp__paper__get_selection"
+    ]
+  }
+}
